@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <title>eLearning</title>
+    <style>
+      .sidebar {
+        background-color: white;
+      }
+      .links:hover {
+        background-color: darkblue;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid bg-light" style="height: 100vh">
+      <!--header of dashboard -->
+      <div
+        class="container-fluid d-flex justify-content-between align-items-center py-3"
+        style="height: 15vh"
+      >
+        <h2 class="fw-bold">E-Learning Platform</h2>
+        <a href="" id="profileImageLink">
+          <img
+            src=""
+            alt="profile image"
+            id="profileImage"
+            class="rounded-circle"
+            style="width: 50px; height: 50px"
+          />
+        </a>
+      </div>
+      <!-- End of header of dashboard -->
+
+      <div class="row">
+        <!--sidebar-->
+        <div class="col-12 col-md-2 sidebar" style="height: 85vh">
+          <a
+            href=""
+            id="dashboard"
+            class="d-block text-decoration-none fw-bold links p-3"
+            ><i class="fa-solid fa-house"></i> Dashboard</a
+          >
+          <a
+            href=""
+            id="courses"
+            class="d-block text-decoration-none fw-bold links p-3"
+            ><i class="fa-solid fa-person-chalkboard"></i> Courses
+          </a>
+          <a
+            href=""
+            id="profile"
+            class="d-block text-decoration-none fw-bold links p-3"
+            ><i class="fa-solid fa-circle-user"></i> Profile</a
+          >
+          <a
+            href=""
+            id="logout"
+            class="d-block text-decoration-none fw-bold links p-3"
+            ><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a
+          >
+        </div>
+        <!--End side bar-->
+
+        <!--Content Area-->
+        <div class="col-12 col-md-10">
+          <div id="titlePart" class="d-flex justify-content-between">
+            <h3 id="titlePage">Dashboard</h3>
+          </div>
+          <hr />
+          <div id="dynamicContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!--Modal of create Course-->
+    <!-- Full screen modal -->
+    <!-- Modal of Create Course -->
+    <div class="modal fade" id="createCourseModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <!-- Modal Header -->
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Create New Course</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <!-- Modal Body -->
+          <div class="modal-body">
+            <form action="" id="createCourseForm" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="courseTitle" class="form-label">Course Title</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="courseTitle"
+                  placeholder="Enter course title"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="courseDescription" class="form-label"
+                  >Course Description</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="courseDescription"
+                  placeholder="Enter course description"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="courseCategory" class="form-label"
+                  >Select Category</label
+                >
+                <select
+                  name="courseCategory"
+                  id="courseCategory"
+                  class="form-select"
+                  required
+                >
+                  <option value="">--Choose Category--</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="coursePrice" class="form-label"
+                  >Course Price ($)</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="coursePrice"
+                  placeholder="Enter course price"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="courseThmubnail" class="form-label"
+                  >Course Thumbnail</label
+                >
+                <input
+                  type="file"
+                  class="form-control"
+                  id="courseThumbnail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <button class="btn btn-primary form-control">
+                  Create Course
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://kit.fontawesome.com/31a0938e85.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      //title part
+      let titlePart = document.querySelector("#titlePart");
+      // get links
+      let dashboardBtn = document.getElementById("dashboard");
+      dashboardBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        loadDashboard();
+      });
+
+      let coursesBtn = document.getElementById("courses");
+      coursesBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        loadCourses();
+      });
+      let profileBtn = document.getElementById("profile");
+      profileBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        loadProfile();
+      });
+
+      let profileImageLink = document.getElementById("profileImageLink");
+      profileImageLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        loadProfile();
+      });
+
+      // page title
+      let titlePage = document.querySelector("#titlePage");
+      let dynamicContent = document.querySelector("#dynamicContent");
+
+      //get profile image
+      let profileImage = document.getElementById("profileImage");
+
+      //logut button
+      document.querySelector("#logout").addEventListener("click", () => {
+        logout();
+      });
+
+      //load document page first
+      document.addEventListener("DOMContentLoaded", async () => {
+        let token = localStorage.getItem("token");
+
+        if (!token) {
+          localStorage.clear();
+          window.location.href = "./login.html";
+          return;
+        }
+
+        let user = await getUserByToken(token);
+
+        if (user) {
+          profileImage.src =
+            "http://localhost/mvc/backend/public/" + user.profile_image;
+        }
+
+        // Load saved page or default dashboard
+        let page = localStorage.getItem("currentPage");
+
+        if (!page) {
+          localStorage.setItem("currentPage", "dashboard");
+          loadDashboard();
+          return;
+        }
+
+        switch (page) {
+          case "profile":
+            loadProfile();
+            break;
+
+          case "courses":
+            loadCourses();
+            break;
+
+          default:
+            loadDashboard();
+        }
+      });
+
+      // load dashboard
+      async function loadDashboard() {
+        titlePart.innerHTML = `
+            <h3 id="titlePage">Dashboard</h3>
+          `;
+        let token = localStorage.getItem("token");
+        if (!token) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          window.location.href = "./login.html";
+        }
+
+        let user = await getUserByToken(token);
+        if (user) {
+          dynamicContent.innerHTML = `
+            <p class="alert alert-success">Welcome back <span class="fw-bold">${user.full_name}</span></p>
+            <div class="row gap-3 p-4">
+              <div class="card col-3">
+                <div class="card-body">
+                  <h2 class="card-title">Courses Registered</h2>
+                  <p class="card-text"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae dicta saepe laboriosam aliquam, voluptas alias!</p>
+                </div>
+              </div>
+              <div class="card col-3">
+                <div class="card-body">
+                  <h2 class="card-title">Courses Registered</h2>
+                  <p class="card-text"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae dicta saepe laboriosam aliquam, voluptas alias!</p>
+                </div>
+              </div>
+              <div class="card col-3">
+                <div class="card-body">
+                  <h2 class="card-title">Courses Registered</h2>
+                  <p class="card-text"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae dicta saepe laboriosam aliquam, voluptas alias!</p>
+                </div>
+              </div>
+
+            </div>
+
+          `;
+        }
+      }
+
+      // courses in dashboard
+      async function loadCourses() {
+        titlePage.textContent = "Courses";
+        let token = localStorage.getItem("token");
+        if (!token) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          window.location.href = "./login.html";
+        }
+
+        let user = await getUserByToken(token);
+
+        if (!user) {
+          localStorage.removeItem("user");
+          localStorage.removeItem("token");
+          window.location.href = "./login.html";
+          return;
+        }
+        if (user.role == "teacher") {
+          titlePart.innerHTML = `
+            <h3 id="titlePage">Courses</h3>
+            <button id="createCourseBtn" class="btn btn-primary">
+              Create Course
+            </button>
+          `;
+
+          document.getElementById("createCourseBtn").onclick = () => {
+            let modal = new bootstrap.Modal(
+              document.getElementById("createCourseModal"),
+            );
+            modal.show();
+          };
+        }
+
+        let res = await fetch(
+          "http://localhost/mvc/backend/public/api/student_courses",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+        let data = await res.json();
+        console.log(data);
+        console.log(data.data.length);
+        if (data.data.length == 0) {
+          titlePart.innerHTML = `
+            <h3 id="titlePage">Courses</h3>
+          `;
+          dynamicContent.innerHTML = `
+            <p class="alert alert-success fw-bold">List of Courses</span></p>
+            <div class="row gap-3 p-4">
+              <div class="card col-12">
+                <div class="card-body">
+                  <h2 class="card-title">Coming Soon ...</h2>
+                </div>
+              </div>
+            </div>
+
+          `;
+        } else {
+          titlePart.innerHTML = `
+            <h3 id="titlePage">Courses</h3>
+          `;
+          dynamicContent.innerHTML = `
+            <p class="alert alert-success fw-bold">List of Courses</p>
+            <div class="row g-4" id="coursesRow"></div>
+          `;
+
+          let coursesRow = document.getElementById("coursesRow");
+
+          data.data.forEach((course) => {
+            let courseThumbnail =
+              course.thumbnail != null
+                ? `http://localhost/mvc/backend/public/${course.thumbnail}`
+                : `http://localhost/mvc/backend/public/storage/img/1771329327_girl.jpg`;
+
+            coursesRow.innerHTML += `
+              <div class="col-12 col-md-6 col-lg-4">
+                <div class="course-item text-white rounded shadow"
+                  style="
+                    background:
+                      linear-gradient(rgba(0,128,0,0.5),rgba(0,128,0,0.5)),
+                      url('${courseThumbnail}') center/cover no-repeat;
+                    min-height: 280px;
+                  "
+                >
+                <div class="text-center p-4 pb-0">
+                  <h3 class="mb-0">$${course.price}</h3>
+
+                  <h5 class="my-3">${course.title}</h5>
+                  <p>${course.description}</p>
+
+                  <button class="btn btn-primary mb-2">Learn Course</button>
+                </div>
+
+                <div class="d-flex border-top">
+                  <small class="flex-fill text-center border-end py-2">
+                    <i class="fa fa-user-tie me-2"></i>${course.teacher_name}
+                  </small>
+                  <small class="flex-fill text-center py-2">
+                    <i class="fa fa-clock me-2"></i>1.49 Hrs
+                  </small>
+                </div>
+              </div>
+            </div>
+          `;
+          });
+        }
+      }
+
+      // Profile in dashboard
+      async function loadProfile() {
+        titlePart.innerHTML = `
+            <h3 id="titlePage">Profile</h3>
+          `;
+        let token = localStorage.getItem("token");
+        if (!token) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          window.location.href = "./login.html";
+        }
+
+        let user = await getUserByToken(token);
+        if (user) {
+          console.log(user);
+          dynamicContent.innerHTML = `
+            <p class="alert alert-success fw-bold">User Info</span></p>
+            <div class="row gap-3 p-4">
+              <div class="card col-12">
+                <div class="card-body d-flex justify-content-around">
+                  <p class="card-text">Name: ${user.full_name}</p>
+                  <p class="card-text">Email: ${user.email}</p>
+                  <p class="card-text">Role: ${user.role}</p>
+                </div>
+              </div>
+              <div class="card col-12">
+                <div class="card-body">
+                   <p class="card-title">Update User</p>
+                   <form enctype="multipart/form-data" id="updateUserForm">
+                      <input type="text" value="${user.full_name}" id="fullNameUpdate" class="form-control my-2">
+                      <input type="file" value="${user.profile_image}" id="profileImageUpdate" class="form-control my-2">
+                      <button id="updateUserBtn" class="form-control btn btn-success">Save Changes</button>
+                   </form>
+                </div>
+              </div>
+            </div>
+
+          `;
+        } else {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          window.location.href = "./login.html";
+        }
+        //update user
+
+        let updateUserBtn = document.getElementById("updateUserBtn");
+        updateUserBtn.onclick = async (e) => {
+          e.preventDefault();
+          localStorage.setItem("currentPage", "profile");
+
+          let fullNameUpdate = document.getElementById("fullNameUpdate").value;
+          let profileImageUpdate =
+            document.getElementById("profileImageUpdate").files[0];
+
+          let token = localStorage.getItem("token");
+          let user = await getUserByToken(token);
+
+          if (!user) {
+            localStorage.clear();
+            window.location.href = "./login.html";
+            return;
+          }
+
+          let formData = new FormData();
+          formData.append("full_name", fullNameUpdate);
+          formData.append("email", user.email);
+
+          if (profileImageUpdate) {
+            formData.append("profile_image", profileImageUpdate);
+          }
+
+          let res = await fetch(
+            "http://localhost/mvc/backend/public/api/user",
+            {
+              method: "POST",
+              body: formData,
+            },
+          );
+
+          let data = await res.json();
+
+          if (data.status) {
+            alert(data.message);
+
+            // update localStorage with new user info
+            localStorage.setItem("user", JSON.stringify(data.user));
+
+            loadProfile();
+          }
+        };
+      }
+
+      // get user by token
+      async function getUserByToken(t) {
+        let res = await fetch(
+          "http://localhost/mvc/backend/public/api/user/me",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${t}`,
+              "Content-Type": "application/json",
+            },
+          },
+        );
+        let data = await res.json();
+        if (data.status) {
+          return data.user;
+        } else {
+          localStorage.removeItem("user");
+          localStorage.removeItem("token");
+          window.location.href = "./login.html";
+        }
+      }
+
+      //logut function
+      function logout() {
+        localStorage.removeItem("user");
+        localStorage.removeItem("token");
+        window.location.href = "./login.html";
+      }
+    </script>
+  </body>
+</html>
